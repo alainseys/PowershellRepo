@@ -15,7 +15,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$NetBoxToken,
 
-    [string]$NetBoxUrl = "https://ipam.vanmarcke.be",
+    [string]$NetBoxUrl = "https://ipam.domain.be",
 
     [string]$LogPath = "C:\Temp\NetBox-IP-Config.log"
 )
