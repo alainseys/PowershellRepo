@@ -1,19 +1,104 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
-  "version": 3,
-  "final_space": true,
   "blocks": [
     {
-      "type": "prompt",
       "alignment": "left",
       "segments": [
-        {"type": "session", "style": "powerline", "powerline_symbol": "\ue0b0", "foreground": "#ffffff", "background": "#2563eb", "template": " {{ .UserName }} "},
-        {"type": "path", "style": "powerline", "powerline_symbol": "\ue0b0", "foreground": "#ffffff", "background": "#0f766e", "properties": {"style": "folder"}, "template": " \uf07b {{ .Path }} "},
-        {"type": "git", "style": "powerline", "powerline_symbol": "\ue0b0", "foreground": "#111827", "background": "#fbbf24", "properties": {"fetch_status": true}, "template": " \ue0a0 {{ .HEAD }}{{ if .Working.Changed }} *{{ end }} "},
-        {"type": "executiontime", "style": "powerline", "powerline_symbol": "\ue0b0", "foreground": "#ffffff", "background": "#7c3aed", "properties": {"threshold": 2000}, "template": " \uf252 {{ .FormattedMs }} "},
-        {"type": "status", "style": "powerline", "powerline_symbol": "\ue0b0", "foreground": "#ffffff", "background": "#dc2626", "properties": {"always_enabled": false}, "template": " \uf071 {{ .Code }} "}
-      ]
+        {
+          "foreground": "cyan",
+          "style": "powerline",
+          "template": "{{ .Icon }}",
+          "type": "os"
+        },
+        {
+          "foreground": "cyan",
+          "options": {
+            "style": "full"
+          },
+          "style": "plain",
+          "template": " {{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "foreground": "lightYellow",
+          "style": "plain",
+          "template": ":: <lightBlue>git(</>{{ .HEAD }}<lightBlue>)</>",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
     },
-    {"type": "prompt", "alignment": "left", "newline": true, "segments": [{"type": "text", "style": "plain", "foreground": "#22c55e", "template": "\u276f "}]}
-  ]
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "foreground": "#68a063",
+          "options": {
+            "display_mode": "files",
+            "fetch_package_manager": true,
+            "npm_icon": "/npm",
+            "yarn_icon": "/yarn"
+          },
+          "style": "plain",
+          "template": " {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}",
+          "type": "node"
+        },
+        {
+          "foreground": "#4063D8",
+          "options": {
+            "display_mode": "files"
+          },
+          "style": "plain",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "type": "crystal"
+        },
+        {
+          "foreground": "#DE3F24",
+          "options": {
+            "display_mode": "files"
+          },
+          "style": "plain",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "type": "ruby"
+        },
+        {
+          "foreground": "#FED142",
+          "options": {
+            "display_mode": "context",
+            "fetch_virtual_env": false
+          },
+          "style": "plain",
+          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}",
+          "type": "python"
+        },
+        {
+          "foreground": "lightGreen",
+          "style": "plain",
+          "template": " {{ .CurrentDate | date .Format }} ",
+          "type": "time"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "lightGreen",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}red{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "powerline",
+          "template": "\u279c ",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 4
 }
