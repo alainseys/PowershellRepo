@@ -1,19 +1,7 @@
 #Requires -Modules VMware.VimAutomation.Core
 # install https://www.powershellgallery.com/packages/VMware.VimAutomation.Core/13.3.0.24145081 the nupkg
 # ---------------------------------------------------------------------------------------------------------
-# manual install:
-# Location of downloaded package
-#$Package = "C:\Temp\VMware.VimAutomation.Core.13.3.0.24145083.nupkg"
 
-# Module installation directory
-#$ModulePath = "$HOME\Documents\PowerShell\Modules\VMware.VimAutomation.Core"
-
-# Create module directory
-#New-Item -ItemType Directory -Path $ModulePath -Force
-
-# Extract the NuGet package
-#Expand-Archive -Path $Package -DestinationPath $ModulePath -Force
-# ---------------------------------------------------------------------------------------------------------
 <#
 .SYNOPSIS
     VMware Tools Auto-Update Policy Management
