@@ -1,4 +1,5 @@
 #Requires -Modules VMware.VimAutomation.Core
+#Reauires Powershell7 to call the modules
 # install https://www.powershellgallery.com/packages/VMware.VimAutomation.Core/13.3.0.24145081 the nupkg
 # ---------------------------------------------------------------------------------------------------------
 
@@ -31,16 +32,26 @@
 
     Apply configuration changes and generate reports.
 #>
-
+# ==========================================
+# INITIALIZE VMWARE POWERCLI
+# ==========================================
+[CmdletBinding(SupportsShouldProcess=$true, ConfirmImpact='High')]
 param(
+    [Parameter(Mandatory=$true)][string]$VCenter,
     [switch]$Apply,
-
-    [string]$vCenter = "vcenter.domain.local",
-
-    [string]$ReportPath = "C:\Reports"
+    [string]$ReportPath = 'C:\Reports',
+    [string]$TagCategory = 'VMware-Tools',
+    [string]$ExcludeTag = 'Exclude-AutoUpdate'
 )
+$ErrorActionPreference = 'Stop'
 
-$ErrorActionPreference = "Stop"
+# Import portable modules only after the param block.
+$initFile = Join-Path $PSScriptRoot 'init.ps1'
+if (-not (Test-Path -LiteralPath $initFile -PathType Leaf)) {
+    throw "Missing initialization script: $initFile"
+}
+. $initFile
+
 
 # ============================================================
 # CONFIGURATION
@@ -323,6 +334,9 @@ $Errors = @(
         $_.Status -in @("Error", "Verification Failed")
     }
 ).Count
+# ============================================================
+# CONSOLE OUTPUT
+# ============================================================
 
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
@@ -450,6 +464,9 @@ $HTMLRows = foreach ($Result in $Results) {
     ) | ForEach-Object {
         [System.Net.WebUtility]::HtmlEncode([string]$_)
     }
+# ============================================================
+# HTML BUILD
+# ============================================================
 
     @"
 <tr>
